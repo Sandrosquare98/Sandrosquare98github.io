@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Journey - 2 Years Together</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FAF6F0; /* Soft creamy background */
+            color: #4A4A4A;
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #2C3E50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7F8C8D;
+            font-style: italic;
+        }
+
+        /* Timeline Styles */
+        .timeline-wrapper {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* The vertical line */
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: #D4AF37; /* Gold line */
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .step-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0; /* Hidden initially for animation */
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .step-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+
+        /* The circles on the timeline */
+        .step-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: #FAF6F0;
+            border: 4px solid #D4AF37;
+            top: 30px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .right::after {
+            left: -14px;
+        }
+
+        .content {
+            padding: 20px;
+            background-color: white;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .content:hover {
+            transform: translateY(-5px);
+        }
+
+        .date {
+            display: inline-block;
+            background: #D4AF37;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .special-date {
+            background: #E74C3C; /* Red for proposal/anniversary */
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            margin: 0 0 15px 0;
+            color: #2C3E50;
+            font-size: 1.5rem;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #eee;
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 768px) {
+            .timeline::after { left: 31px; }
+            .step-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .step-container.right { left: 0; }
+            .step-container.left::after, .step-container.right::after {
+                left: 21px;
+            }
+            h1 { font-size: 2.2rem; }
+        }
+
+        .heart-footer {
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 1.2rem;
+            color: #E74C3C;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Our Journey</h1>
+        <div class="subtitle">17 steps, 2 years, infinite memories.</div>
+    </header>
+
+    <div class="timeline-wrapper">
+        <div class="timeline" id="timeline-container">
+            <!-- Items will be generated here by JavaScript -->
+        </div>
+    </div>
+
+    <div class="heart-footer">
+        ❤️ Happy Anniversary ❤️
+    </div>
+
+    <script>
+        // === ISTRUZIONI PER INSERIRE LE TUE FOTO ===
+        // Sostituisci il link tra virgolette di "image" con il nome del tuo file (es. "foto1.jpg").
+        // Assicurati che le tue foto si trovino nella stessa cartella di questo file HTML!
+        // ===========================================
+
+        const journeyData = [
+            { date: "02/02/2024", location: "Cina", title: "First time we met", image: "Foto1.png" },
+            { date: "17/02/2024", location: "Suzhou", title: "A beautiful trip", image: "Foto2.png" },
+            { date: "02/06/2024", location: "Shanghai", title: "Officially Together", image: "Foto3.png" },
+            { date: "12/07/2024", location: "Phuket", title: "Tropical Getaway", image: "Foto4.png" },
+            { date: "16/09/2024", location: "Vienna", title: "European Elegance", image: "Foto5.png" },
+            { date: "21/11/2024", location: "Shanghai", title: "Disneyland Magic", image: "Foto6.png" },
+            { date: "01/12/2024", location: "Moganshan", title: "Mountain Retreat", image: "Foto7.png" },
+            { date: "08/02/2025", location: "Shanghai", title: "Sweet Moments", image: "Foto18.png" },
+            { date: "26/04/2025", location: "Phuket", title: "Back to Paradise", image: "Foto8.png" },
+            { date: "24/07/2025", location: "Sicilia", title: "Italian Summer", image: "Foto9.png" },
+            { date: "07/10/2025", location: "Chengdu & Chongming", title: "Pandas & Nature", image: "Foto10.png" },
+            { date: "23/12/2025", location: "Sicilia", title: "Christmas in Italy", image: "Foto11.png" },
+            { date: "27/12/2025", location: "Trieste", title: "Winter Winds", image: "Foto12.png" },
+            { date: "31/12/2025", location: "Venezia", title: "The Proposal 💍", image: "Foto13.png", isSpecial: true },
+            { date: "29/03/2026", location: "Roma", title: "Eternal City", image: "Foto14.png" },
+            { date: "05/04/2026", location: "Amsterdam", title: "Tulips & Canals", image: "Foto15.png" },
+            { date: "02/06/2026", location: "Everywhere", title: "2 Years Together ❤️",image: "Foto16.png", isSpecial: true }
+        ];
+
+        const container = document.getElementById('timeline-container');
+
+        journeyData.forEach((item, index) => {
+            // Alternate left and right
+            const position = index % 2 === 0 ? 'left' : 'right';
+            const dateClass = item.isSpecial ? 'date special-date' : 'date';
+            
+            const stepHtml = `
+                <div class="step-container ${position}">
+                    <div class="content">
+                        <div class="${dateClass}">${item.date}</div>
+                        <h2>${item.location}</h2>
+                        <img src="${item.image}" alt="${item.location}" class="photo-placeholder">
+                        <p>${item.title}</p>
+                    </div>
+                </div>
+            `;
+            container.innerHTML += stepHtml;
+        });
+
+        // Animation logic: show items when scrolling
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.step-container').forEach(step => {
+            observer.observe(step);
+        });
+    </script>
+</body>
+</html>
